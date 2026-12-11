@@ -1,6 +1,6 @@
 <p>
     ミニショップ
-    <a href="index.php">商品一覧</a>
+    git status<a href="index.php">商品一覧</a>
     <a href="cart.php">カート（<?= cart_count() ?>個）</a>
     <?php if (isset($_SESSION['user_id'])): ?>
     <?= h($_SESSION['user_name']) ?>さん
