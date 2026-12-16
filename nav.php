@@ -1,9 +1,10 @@
 <p>
     ミニショップ
-    git status<a href="index.php">商品一覧</a>
+    <a href="index.php">商品一覧</a>
     <a href="cart.php">カート（<?= cart_count() ?>個）</a>
     <?php if (isset($_SESSION['user_id'])): ?>
     <?= h($_SESSION['user_name']) ?>さん
+    <a href="orders.php">注文履歴</a>
     <?php else: ?>
         | <a href="login.php">ログイン</a>
         | <a href="register.php">会員登録</a>
