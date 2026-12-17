@@ -32,7 +32,15 @@ try {
     foreach ($items as $item) {
     $stmt->execute([$orderId, $item['id'], $item['price'], $item['quantity']]);
     }
-
+        $stock = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?');
+    foreach ($items as $item) {
+        $stock->execute([$item['quantity'], $item['id'], $item['quantity']]);
+        if ($stock->rowCount() === 0) {
+            $pdo->rollBack();
+            header('Location: cart.php?error=stock');
+            exit;
+        }
+    }
     $pdo->commit();
 } catch (Exception $e) {
     $pdo->rollBack();
